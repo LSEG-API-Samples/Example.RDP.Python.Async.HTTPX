@@ -176,7 +176,7 @@ The Historical Pricing endpoint rate limits information is available on the **Re
 
 ## Security Notes
 
-- All examples use `verify=False` parameter to disable TLS certificate verification. This is intended for local/dev environments only (e.g. where a TLS-inspecting proxy such as ZScaler is in use). Remove `verify=False` parameterparameter or supply a proper CA bundle for production use.
+- All examples use `verify=False` parameter to disable TLS certificate verification. This is intended for local/dev environments only (e.g. where a TLS-inspecting proxy such as ZScaler is in use). Remove `verify=False` parameter or supply a proper CA bundle for production use.
 - Do not log or print access tokens in production applications.
 
 ## Code Walkthrough
@@ -284,7 +284,7 @@ If your target platform is non-Jupyter environment, you need call asynchronous c
 ```python
 import asyncio
 
-async def man()
+async def main()
     await something()
 
 if __name__ == "__main__":
@@ -522,7 +522,7 @@ That brings us to [`asyncio.gather`](https://docs.python.org/3/library/asyncio-t
 results_history = await asyncio.gather(*tasks_history, return_exceptions=True)
 ```
 
-Since the final list (our `result_history` variable) contains a mix of successful results and exception object, the code must manual iterate through the results and check their types to handle errors individually. 
+Since the final list (our `results_history` variable) contains a mix of successful results and exception object, the code must manual iterate through the results and check their types to handle errors individually. 
 
 ```python
 # Pair each RIC with its result (or exception)  to be a dictionary, and handle individually.
